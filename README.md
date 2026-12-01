@@ -1,6 +1,30 @@
 # LeavePlanner — AI 여행 플래너 (백엔드)
 
-> 개인 프로젝트 · 진행 중
+> 여행 조건에 맞는 일정을 Gemini가 JSON으로 짜고, 공공데이터로 숙소·음식점·카페를 채우는 AI 여행 플래너
+> **Python · FastAPI · SQLAlchemy · Redis** | 개인 프로젝트 · 2026.06 ~ 2026.10
+
+```mermaid
+flowchart LR
+    FE["프론트엔드 React<br/>(별도 저장소)"] --> R["FastAPI 라우터<br/>auth · llm · listings · admin"]
+    R --> LLM["LLM 일정 생성<br/>response_schema JSON"]
+    R --> AUTH["인증<br/>JWT RS256 · argon2"]
+    R --> DATA["공공데이터 적재·보강<br/>CSV · TourAPI · pyproj"]
+    LLM --> ORM["SQLAlchemy"]
+    AUTH --> ORM
+    DATA --> ORM
+    ORM --> DB[("MySQL")]
+    AUTH --> RD[("Redis<br/>Access Token jti")]
+    LLM -.-> GEM["Gemini API"]
+    DATA -.-> PUB["TourAPI · 카카오 로컬 · 네이버 지역 검색"]
+    AUTH -.-> GG["Google OAuth"]
+```
+
+**문제 해결**
+- **숙소가 일부만 수집됨** → 키워드 검색 대신 `areaCode2`로 전국 시군구를 순회하며 `areaBasedList2` 조회 → 강릉시 기준 15건 → 156건 ([코드](scripts/enrich_by_area_tour_api.py))
+- **숙소 좌표가 지도에 안 뜸** → 공공데이터 좌표가 TM 중부원점(EPSG:5174)이라 `pyproj`로 WGS84(EPSG:4326) 변환 후 저장 ([코드](scripts/import_stay_listings_from_csv.py))
+- **탈취된 JWT를 막을 수 없음** → Refresh Token을 쓸 때마다 교체하고 이미 쓴 토큰이 다시 오면 같은 `family_id` 전체 폐기, Access Token `jti`는 Redis에 등록하고 로그아웃 때 삭제 → 재사용된 토큰과 로그아웃한 토큰은 즉시 401 ([코드](service/authService.py), [코드](config/security.py))
+
+---
 
 여행 조건과 출발지를 입력하면 Gemini가 숙소와 DAY별 일정을 추천하고, 사용자가 고른 숙소·교통·카페·관광지 조합으로 일정을 다시 짜 주는 여행 플래너의 백엔드입니다.
 Java/Spring으로 만들어 온 LLM·인증 백엔드 설계를 Python/FastAPI로 다시 구현하고 있습니다.
