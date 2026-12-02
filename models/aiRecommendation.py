@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Column, Text, DateTime, ForeignKey, Uuid
+from sqlalchemy.orm import relationship
 
 from config.database import Base
 
@@ -15,3 +16,6 @@ class AiRecommendation(Base):
     prompt = Column(Text, comment="사용자가 요청한 내용")
     response = Column(Text, comment="AI가 답변한 내용")
     created_at = Column("createdAt", DateTime, default=datetime.utcnow)
+
+    member = relationship("Members")
+    trip = relationship("Trip")

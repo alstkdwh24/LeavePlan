@@ -1,6 +1,7 @@
 import uuid
 
 from sqlalchemy import Column, String, Integer, Text, Boolean, ForeignKey, Uuid
+from sqlalchemy.orm import relationship
 
 from config.database import Base
 
@@ -21,3 +22,5 @@ class CafeMenuItem(Base):
     image_url = Column("imageUrl", String(500), comment="메뉴 사진")
     is_placeholder = Column("isPlaceholder", Boolean, nullable=False, default=False,
                              comment="실제 확인된 메뉴가 아니라 자동 생성된 예시 데이터인지 여부")
+
+    cafe = relationship("CafeListing")

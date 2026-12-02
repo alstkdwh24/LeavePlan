@@ -5,6 +5,8 @@ from sqlalchemy import (
     Column, Integer, String, Numeric, Text, Boolean,
     Date, Time, DateTime, ForeignKey, JSON, Uuid, Enum as SAEnum
 )
+from sqlalchemy.orm import relationship
+
 from config.database import Base
 from models.itemType import PlaceType
 
@@ -21,3 +23,6 @@ class Wishlist(Base):
     travel_date = Column("travelDate", Date, comment="여행 갈 날짜 (CAFE, PLACE, RESTAURANT만 사용)")
     created_at = Column("createdAt", DateTime, default=datetime.utcnow)
     trip_id = Column("tripId", Uuid(as_uuid=False), ForeignKey("Trip.id"), nullable=True)
+
+    member = relationship("Members")
+    trip = relationship("Trip")

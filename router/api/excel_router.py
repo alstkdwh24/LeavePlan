@@ -1,6 +1,13 @@
-# restcontroller의 실제 엔드포인트들을 모아서 app에 등록하는 조립부.
-from fastapi import APIRouter
-from restcontroller.generalRestaurantExcelController import router as excel_controller_router
+from fastapi import APIRouter, Depends
 
-router = APIRouter()
-router.include_router(excel_controller_router)
+from router.api.authRouter import require_admin
+from service.generalRestaurantExcelService import import_excel
+
+# DB에 대량으로 쓰는 임포트라 ADMIN 회원만 호출할 수 있게 막는다
+router = APIRouter(prefix="/excel", tags=["excel"], dependencies=[Depends(require_admin)])
+
+
+@router.post("/import")
+def import_excel_endpoint():
+    count = import_excel()
+    return {"message": f"{count}건 저장 완료"}

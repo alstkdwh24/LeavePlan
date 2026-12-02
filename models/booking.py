@@ -1,6 +1,7 @@
 import uuid
 
 from config.database import Base
+from sqlalchemy.orm import relationship
 from sqlalchemy import (
     Column, Integer, String, Numeric, Text, Boolean,
     Date, Time, DateTime, ForeignKey, JSON, Uuid, Enum as SAEnum
@@ -27,3 +28,10 @@ class Booking(Base):
     trip_id = Column("tripId", Uuid(as_uuid=False), ForeignKey("Trip.id"), comment="여행일정 관련 id")
     room_type_id = Column("roomTypeId",Uuid(as_uuid=False), ForeignKey("RoomType.id"), comment="룸타입관련 id")
     guest_count =Column("guestCount", Integer)
+    # checkout 때 넣는다 - 일정이 삭제돼 tripId가 NULL이 돼도 늦게 온 결제가 누구 것인지 확인해 환불하려고
+    portone_payment_id = Column("portonePaymentId", String(64), index=True, comment="포트원 paymentId")
+
+    member = relationship("Members")
+    stay = relationship("StayListing")
+    trip = relationship("Trip")
+    room_type = relationship("RoomType")

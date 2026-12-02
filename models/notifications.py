@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Column, ForeignKey, String, Text, Boolean, DateTime, Uuid
+from sqlalchemy.orm import relationship
 
 from config.database import Base
 
@@ -19,7 +20,7 @@ class Notifications(Base):
     priority = Column(String(20), default="NORMAL", comment="LOW, NORMAL, HIGH, URGENT")
     created_at = Column(DateTime, default=datetime.utcnow)
     read_at = Column(DateTime, nullable=True)
+    user = relationship("Members")
 
     # 원본 인덱스: user_id, created_at, status
     __table_args__ = ()
-

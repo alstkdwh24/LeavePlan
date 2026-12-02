@@ -4,6 +4,8 @@ from sqlalchemy import (
     Column, Integer, String, Numeric, Text, Boolean,
     Date, Time, DateTime, ForeignKey, JSON, Uuid, Enum as SAEnum
 )
+from sqlalchemy.orm import relationship
+
 from config.database import Base
 from models.itemType import ItemType
 
@@ -24,3 +26,9 @@ class PlanItem(Base):
     place_id = Column("placeId", Uuid(as_uuid=False), ForeignKey("Place.id"))
     cafe_id = Column("cafeId", Uuid(as_uuid=False), ForeignKey("CafeListing.id"))
     restaurant_id = Column("restaurantId", Uuid(as_uuid=False), ForeignKey("RestaurantListing.id"))
+
+    daily_plan = relationship("DailyPlan")
+    stay = relationship("StayListing")
+    place = relationship("Place")
+    cafe = relationship("CafeListing")
+    restaurant = relationship("RestaurantListing")

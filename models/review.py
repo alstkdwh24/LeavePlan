@@ -2,6 +2,8 @@ import uuid
 
 # import에 추가
 from sqlalchemy import Column, Text, Numeric, DateTime, ForeignKey, Uuid, Enum as SAEnum
+from sqlalchemy.orm import relationship
+
 from config.database import Base
 from models.itemType import ItemType
 
@@ -19,3 +21,6 @@ class Review(Base):
     plan_item_id = Column("planItemId", Uuid(as_uuid=False), ForeignKey("PlanItem.id"))
     item_type = Column("itemType", SAEnum(ItemType), nullable=False, comment="유형")
     item_id = Column("itemId", Uuid(as_uuid=False), nullable=False, index=True)
+
+    member = relationship("Members")
+    plan_item = relationship("PlanItem")

@@ -2,6 +2,7 @@ import uuid
 from datetime import datetime
 
 from sqlalchemy import Column, Integer, Uuid, ForeignKey, String, DateTime
+from sqlalchemy.orm import relationship
 
 from config.database import Base
 
@@ -15,3 +16,6 @@ class Conversation(Base):
     title = Column(String(100))
     created_at = Column("createdAt", DateTime, default=datetime.utcnow)
     updated_at = Column("updatedAt", DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    member = relationship("Members")
+    trip = relationship("Trip")

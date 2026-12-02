@@ -1,6 +1,7 @@
 import uuid
 
 from sqlalchemy import Column, String, Integer, Uuid, ForeignKey
+from sqlalchemy.orm import relationship
 
 from config.database import Base
 
@@ -14,3 +15,4 @@ class Card(Base):
     card_company = Column(String(100), comment="카드사")
     members_id = Column("membersId", Uuid(as_uuid=False) ,ForeignKey("Members.id"), nullable=False)
 
+    member = relationship("Members")
