@@ -1,0 +1,21 @@
+# 비밀값·로컬 실행 파일은 이미지에 넣지 않는다
+.env
+.env.*
+keys/
+*.pem
+*.key
+.git/
+.github/
+.idea/
+.venv/
+.venv_*/
+venv/
+__pycache__/
+*.py[cod]
+logs/
+*.log
+scripts/_*_state.json
+# 프론트·배포 파일은 각자 이미지로 따로 만든다
+frontend/
+deploy/
+jsonl/

@@ -1,0 +1,86 @@
+# PR마다 백엔드·프론트 이미지가 만들어지는지 확인하고,
+# LeavePlan 브랜치 푸시(또는 수동 실행) 때만 arm64 이미지를 Docker Hub에 올린다. 서버 배포는 서버에서 pull로 한다(deploy/README.md).
+name: Docker images
+
+on:
+  pull_request:
+    branches: [LeavePlan]
+  push:
+    branches: [LeavePlan]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    # 서버(OCI A1)가 arm64다. pip가 cryptography·argon2 등을 설치하는 RUN이 있어 x86에서 만들면 에뮬레이션(QEMU)으로 느리므로
+    # 공개 저장소에 무료로 열린 arm64 러너에서 바로 만든다
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      # PR에서는 로그인하지 않는다(포크 PR에 Docker Hub 토큰이 넘어가지 않게)
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build (and push)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: |
+            alstkdwh24/leaveplanner-backend:latest
+            alstkdwh24/leaveplanner-backend:${{ github.sha }}
+          cache-from: type=gha,scope=backend-arm64
+          cache-to: type=gha,mode=max,scope=backend-arm64
+
+  frontend:
+    # 빌드 단계(npm run build)는 러너 플랫폼에서 돌고 실행 단계에는 RUN이 없어 x86 러너에서도 에뮬레이션이 필요 없다(frontend/Dockerfile)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # 프론트 코드를 frontend/에 합치기 전에는 건너뛴다
+      - name: Check frontend source
+        id: src
+        run: |
+          if [ -f frontend/package.json ]; then echo "present=true" >> "$GITHUB_OUTPUT"; else echo "present=false" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.src.outputs.present == 'true'
+
+      - uses: docker/login-action@v3
+        if: steps.src.outputs.present == 'true' && github.event_name != 'pull_request'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build (and push)
+        if: steps.src.outputs.present == 'true'
+        uses: docker/build-push-action@v6
+        with:
+          context: frontend
+          platforms: linux/arm64
+          push: ${{ github.event_name != 'pull_request' }}
+          # 포트원 상점 ID·채널 키는 브라우저 JS에 그대로 들어가는 공개 값이라 secrets가 아닌 저장소 Variables에 둔다
+          build-args: |
+            REACT_APP_PORTONE_STORE_ID=${{ vars.PORTONE_STORE_ID }}
+            REACT_APP_PORTONE_CHANNEL_KEY=${{ vars.PORTONE_CHANNEL_KEY }}
+          tags: |
+            alstkdwh24/leaveplanner-frontend:latest
+            alstkdwh24/leaveplanner-frontend:${{ github.sha }}
+          cache-from: type=gha,scope=frontend-arm64
+          cache-to: type=gha,mode=max,scope=frontend-arm64

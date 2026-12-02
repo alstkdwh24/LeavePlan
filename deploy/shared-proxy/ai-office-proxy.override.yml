@@ -1,0 +1,18 @@
+# ai-office-server의 proxy에 LeavePlanner(leaveplanner.agentcloudllm.me)를 붙이는 덮어쓰기. ai-office·영화관 저장소 파일은 고치지 않는다.
+# ai-office-server/.env의 COMPOSE_FILE 끝(영화관 덮어쓰기 뒤)에 이 파일 경로를 이어 붙인다(경로는 ai-office-server 폴더 기준):
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.vm.yml:../Movie_Project/docker/shared-proxy/ai-office-proxy.override.yml:../LeavePlan/deploy/shared-proxy/ai-office-proxy.override.yml
+# 아래 상대 경로도 ai-office-server 폴더 기준이다. LeavePlan을 다른 곳에 받았다면 LEAVEPLANNER_DIR로 바꾼다.
+services:
+  proxy:
+    networks:
+      # 기존 edge·movie-edge는 그대로 두고 leaveplanner-edge만 더한다(compose가 네트워크 목록을 합친다)
+      leaveplanner-edge: {}
+    volumes:
+      # LEAVEPLANNER_NGINX_MODE=http: 인증서 받기 전, https: 받은 뒤. 인증서 없이 https를 쓰면 proxy가 시작하지 못한다.
+      # 영화관과 같이 templates가 아니라 conf.d에 완성된 설정으로 붙인다(마운트 대상 경로가 movie.conf와 달라 둘 다 들어간다)
+      - ${LEAVEPLANNER_DIR:-../LeavePlan}/deploy/shared-proxy/leaveplanner-${LEAVEPLANNER_NGINX_MODE:-http}.conf:/etc/nginx/conf.d/leaveplanner.conf:ro
+
+networks:
+  leaveplanner-edge:
+    external: true
+    name: leaveplanner-edge
