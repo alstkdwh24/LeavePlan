@@ -19,3 +19,7 @@ scripts/_*_state.json
 frontend/
 deploy/
 jsonl/
+# 테스트는 CI에서 따로 돌린다
+tests/
+requirements-dev.txt
+.pytest_cache/

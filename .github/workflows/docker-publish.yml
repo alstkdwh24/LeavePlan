@@ -17,7 +17,43 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test:
+    # 이미지를 만들기 전에 앱이 뜨고 DB까지 닿는지 확인한다(tests/test_smoke.py). 서버와 같은 MySQL 8·Redis 7을 service로 띄운다
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: leaveplanner
+          MYSQL_USER: leaveplanner
+          MYSQL_PASSWORD: test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -ptest"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DB_HOST: 127.0.0.1
+      DB_PORT: "3306"
+      DB_NAME: leaveplanner
+      DB_USER: leaveplanner
+      DB_PASSWORD: test
+      REDIS_URL: redis://127.0.0.1:6379/0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: pytest -q
+
   backend:
+    needs: test
     # 서버(OCI A1)가 arm64다. pip가 cryptography·argon2 등을 설치하는 RUN이 있어 x86에서 만들면 에뮬레이션(QEMU)으로 느리므로
     # 공개 저장소에 무료로 열린 arm64 러너에서 바로 만든다
     runs-on: ubuntu-24.04-arm

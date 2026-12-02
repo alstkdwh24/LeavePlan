@@ -1,0 +1,59 @@
+# 로컬 PC에서 서버와 같은 구성(proxy → frontend / backend → MySQL·Redis)을 띄워 보는 덮어쓰기. 서버에서는 쓰지 않는다.
+# 서버의 영화관 MySQL·ai-office proxy 대신 이 파일의 db·proxy를 쓰고, 이미지는 로컬에서 빌드한다(amd64).
+#   cd deploy
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+#   curl -H "Host: leaveplanner.agentcloudllm.me" http://127.0.0.1:18080/backend/listings/stay
+# DB_USER·DB_PASSWORD·JWT_*·SESSION_SECRET은 셸 환경변수나 deploy/.env로 준다(README "로컬에서 확인").
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      # 로컬 확인용 DB라 root 비밀번호를 앱 계정 비밀번호와 같게 둔다. 서버는 영화관 MySQL을 쓴다
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD를 넣어 주세요}
+      MYSQL_DATABASE: ${DB_NAME:-leaveplanner}
+      MYSQL_USER: ${DB_USER:?DB_USER를 넣어 주세요}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      TZ: Asia/Seoul
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    networks: [movie-db]
+
+  backend:
+    # Docker Hub의 서버용(arm64) 태그를 로컬 빌드로 덮어쓰지 않게 이름을 따로 둔다
+    image: leaveplanner-backend:local
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FRONTEND_URL: http://leaveplanner.agentcloudllm.me:18080
+
+  frontend:
+    image: leaveplanner-frontend:local
+
+  # ai-office proxy 대신: 서버에 붙일 nginx 설정(1단계 http)을 그대로 읽어 /backend 나누기까지 확인한다
+  proxy:
+    image: nginx:1.27-alpine
+    depends_on: [backend, frontend]
+    ports:
+      - "127.0.0.1:${PROXY_PORT:-18080}:80"
+    volumes:
+      - ./shared-proxy/leaveplanner-http.conf:/etc/nginx/conf.d/leaveplanner.conf:ro
+    networks: [leaveplanner-edge]
+
+volumes:
+  db-data:
+
+networks:
+  # 서버에서는 따로 만든 external 네트워크지만, 로컬은 이 compose가 만들고 지운다
+  leaveplanner-edge:
+    external: false
+    name: leaveplanner-local-edge
+  movie-db:
+    external: false
+    name: leaveplanner-local-db

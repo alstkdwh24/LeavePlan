@@ -19,8 +19,10 @@ leaveplanner-backend ─ leaveplanner_default 네트워크 ─ redis (LeavePlann
 |---|---|
 | `../Dockerfile` | 백엔드 이미지 (`alstkdwh24/leaveplanner-backend`) |
 | `../frontend/Dockerfile`, `../frontend/nginx.conf` | 프론트 이미지 (`alstkdwh24/leaveplanner-frontend`) |
-| `../.github/workflows/docker-publish.yml` | `LeavePlan` 브랜치 푸시 때 arm64 이미지 2개를 Docker Hub에 올린다 |
+| `../.github/workflows/docker-publish.yml` | 스모크 테스트(MySQL·Redis service) 통과 뒤, `LeavePlan` 브랜치 푸시 때 arm64 이미지 2개를 Docker Hub에 올린다 |
+| `../tests/`, `../requirements-dev.txt` | 스모크 테스트: 앱 기동·`/openapi.json`·`/docs`·`/listings/stay`(DB 테이블 생성까지) |
 | `docker-compose.yml` | 서버에서 backend·frontend·redis를 띄운다 |
+| `docker-compose.local.yml` | 로컬 PC에서 MySQL·proxy까지 붙여 서버와 같은 구성으로 띄워 본다(서버에서는 쓰지 않음) |
 | `env.template` | 서버 `deploy/.env`에 넣을 환경변수 이름 |
 | `shared-proxy/ai-office-proxy.override.yml` | ai-office proxy에 `leaveplanner-edge`와 nginx 설정을 더한다 |
 | `shared-proxy/leaveplanner-http.conf` / `-https.conf` | 인증서 받기 전 / 받은 뒤 nginx 설정 |
@@ -28,6 +30,23 @@ leaveplanner-backend ─ leaveplanner_default 네트워크 ─ redis (LeavePlann
 ---
 
 ## 0. 서버에 가기 전 (로컬·GitHub)
+
+### 0-0. 로컬에서 확인 (선택)
+서버에 올릴 것과 같은 Dockerfile·nginx 설정으로 로컬에서 띄웁니다. 영화관 MySQL·ai-office proxy 대신 `docker-compose.local.yml`의 `db`(MySQL 8)·`proxy`(nginx, `shared-proxy/leaveplanner-http.conf` 그대로)를 씁니다.
+```powershell
+cd deploy
+# deploy/keys/에 JWT 키 두 개(private.pem, public.pem)를 만든다. 1단계 "JWT 서명 키"와 같은 방법
+# 값은 로컬 확인용으로 아무 문자열이나 넣는다(셸 환경변수 또는 deploy/.env)
+$env:DB_USER='leaveplanner'; $env:DB_PASSWORD='여기에_값'; $env:JWT_ISSUER='leaveplanner-local'; $env:JWT_AUDIENCE='leaveplanner-local'; $env:SESSION_SECRET='여기에_값'
+docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+docker compose -f docker-compose.yml -f docker-compose.local.yml ps          # backend·db·redis healthy
+curl.exe -s -o NUL -w "%{http_code}`n" -H "Host: leaveplanner.agentcloudllm.me" http://127.0.0.1:18080/                       # 200 (화면)
+curl.exe -s -o NUL -w "%{http_code}`n" -H "Host: leaveplanner.agentcloudllm.me" http://127.0.0.1:18080/backend/listings/stay  # 200
+docker compose -f docker-compose.yml -f docker-compose.local.yml down
+```
+테이블은 백엔드가 시작할 때 `create_all`로 만듭니다. 로컬 DB 데이터는 `leaveplanner_db-data` 볼륨에 남습니다.
+
+스모크 테스트는 CI가 MySQL·Redis를 띄워 `pytest`로 돌립니다(`DB_*`, `REDIS_URL` 환경변수만 있으면 로컬에서도 같다. JWT 키·세션 값은 `tests/conftest.py`가 임시로 만든다). 로컬 `.env`를 읽지 않게 컨테이너 안에서 돌리는 것을 권합니다.
 
 ### 0-1. 코드 올리기
 지금 GitHub(`alstkdwh24/LeavePlan`)에는 예전 백엔드 코드만 있고, 프론트는 GitHub에 없습니다. CI는 GitHub에 있는 코드로 이미지를 만듭니다.
