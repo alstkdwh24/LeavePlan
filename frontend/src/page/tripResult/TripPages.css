@@ -1,0 +1,360 @@
+/* AI 추천 결과 / 확정 일정 페이지 공통 (Figma: 일정선택, 확정 PC · 모바일) */
+.trip-page {
+  min-height: 100vh;
+  background: #F8F7F4;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  color: #1A1816;
+  display: flex;
+  flex-direction: column;
+}
+
+.trip-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: 56px;
+  background: #fff;
+  border-bottom: 0.8px solid #EAE8E3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.trip-back {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.trip-back:hover { background: #F5F3EE; }
+
+.trip-header-text { min-width: 0; }
+.trip-header-title { font-size: 16px; font-weight: 700; }
+
+.trip-header-sub {
+  font-size: 12px;
+  color: #6A7282;
+  margin-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trip-body {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 16px 120px; /* 하단 고정 버튼에 가리지 않게 */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.trip-section { display: flex; flex-direction: column; gap: 8px; }
+
+.trip-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trip-section-label { font-size: 12px; font-weight: 600; color: #6A7282; }
+.trip-section-hint { font-size: 11px; font-weight: 600; color: #FF6B35; margin-right: auto; }
+.trip-section-status { font-size: 12px; font-weight: 600; color: #FF6B35; }
+.trip-section-status.done { color: #00A63E; }
+
+/* 여행 기간 */
+.trip-duration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.trip-duration {
+  height: 41px;
+  border: 0.8px solid #EAE8E3;
+  background: #fff;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: inherit;
+  color: #1A1816;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trip-duration.active { background: #FF6B35; border-color: #FF6B35; color: #fff; }
+
+/* 선택 목록 (숙소 / 교통 / 카페 / 관광지) */
+.trip-list {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.trip-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  min-height: 62px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+
+.trip-option + .trip-option { border-top: 0.8px solid #F0EEEA; }
+.trip-option.selected { background: #FFF8F5; }
+.trip-option.disabled { cursor: default; opacity: 0.4; }
+
+.trip-check,
+.trip-radio {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border: 1.5px solid #D1D5DC;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trip-check { border-radius: 5px; }
+.trip-check.on { background: #FF6B35; border-color: #FF6B35; }
+.trip-radio { border-radius: 50%; }
+.trip-radio.on { border: 6px solid #FF6B35; }
+
+.trip-option-text { flex: 1; min-width: 0; }
+.trip-option-name { font-size: 14px; font-weight: 600; color: #1A1816; }
+.trip-option-desc { font-size: 12px; color: #6A7282; margin-top: 3px; }
+
+.trip-option-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: #FF6B35;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.trip-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+.trip-stepper span { font-size: 14px; font-weight: 700; min-width: 24px; text-align: center; }
+
+.trip-stepper button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #F0EEEA;
+  color: #1A1816;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trip-stepper button:disabled { color: #D1D5DC; cursor: default; }
+
+/* 확정 일정 */
+.trip-hero {
+  background: #1A1816;
+  color: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.trip-hero-label { font-size: 12px; font-weight: 700; color: #FF6B35; }
+.trip-hero-title { font-size: 19px; font-weight: 700; margin-top: 8px; }
+.trip-hero-meta { font-size: 13px; color: #99A1AF; margin-top: 6px; }
+
+.trip-hero-edit {
+  margin-left: 8px;
+  vertical-align: middle;
+  border: 1px solid #4A4744;
+  background: transparent;
+  color: #D1D5DC;
+  font-size: 12px;
+  font-family: inherit;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.trip-hero-edit:hover { color: #fff; border-color: #99A1AF; }
+
+.trip-card {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  box-sizing: border-box;
+}
+
+.trip-card-muted { color: #99A1AF; font-size: 13px; }
+.trip-card-tag { font-size: 12px; color: #FF6B35; margin-top: 3px; }
+.trip-card-meta { font-size: 12px; color: #99A1AF; white-space: nowrap; flex-shrink: 0; }
+.trip-card-meta.strong { font-size: 13px; font-weight: 600; color: #4A5565; }
+.trip-card-meta.accent { font-size: 13px; font-weight: 700; color: #FF6B35; }
+
+.trip-notice {
+  font-size: 12px;
+  color: #B45309;
+  background: #FFF7E6;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.trip-day {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.trip-day-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 6px; }
+.trip-day-label { font-size: 13px; font-weight: 700; color: #FF6B35; }
+.trip-day-theme { font-size: 12px; color: #99A1AF; }
+
+.trip-day-row {
+  display: flex;
+  gap: 20px;
+  padding: 7px 0;
+  align-items: baseline;
+}
+
+.trip-day-time { font-size: 13px; color: #99A1AF; width: 40px; flex-shrink: 0; }
+.trip-day-activity { font-size: 14px; color: #1A1816; }
+
+/* 일정 편집 모드 */
+.trip-section-action {
+  border: none;
+  background: transparent;
+  color: #FF6B35;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.trip-edit-row { display: flex; gap: 8px; padding: 5px 0; align-items: center; }
+
+.trip-edit-input {
+  border: 0.8px solid #EAE8E3;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+  color: #1A1816;
+  min-width: 0;
+}
+
+.trip-edit-input:focus { outline: none; border-color: #FF6B35; }
+.trip-edit-time { width: 72px; flex-shrink: 0; }
+.trip-edit-activity { flex: 1; }
+
+.trip-edit-remove {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 8px;
+  background: #F5F3EE;
+  color: #6A7282;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.trip-edit-add {
+  margin-top: 6px;
+  border: 1px dashed #D1D5DC;
+  background: transparent;
+  color: #6A7282;
+  font-size: 13px;
+  font-family: inherit;
+  border-radius: 8px;
+  padding: 8px;
+  width: 100%;
+  cursor: pointer;
+}
+
+/* 하단 고정 버튼 */
+.trip-footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  border-top: 0.8px solid #EAE8E3;
+  padding: 16px;
+  z-index: 10;
+}
+/* 찜하기 + 저장하기처럼 버튼 두 개를 나란히 둘 때 (보조 버튼 1 : 주 버튼 2) */
+.trip-footer-row { display: flex; gap: 8px; }
+.trip-footer-row .trip-cta { flex: 2; }
+.trip-footer-row .trip-cta-outline { flex: 1; }
+
+.trip-cta {
+  width: 100%;
+  height: 54px;
+  border: none;
+  border-radius: 14px;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.trip-cta:hover:not(:disabled) { background: #F0602C; }
+.trip-cta:disabled { background: #E8E6E1; color: #99A1AF; cursor: default; }
+
+/* .trip-cta 뒤에 둬야 배경·글자색이 덮어써지지 않는다 */
+.trip-cta-outline { background: #fff; color: #FF6B35; border: 1px solid #FF6B35; }
+.trip-cta-outline:hover:not(:disabled) { background: #FFF0EB; }
+.trip-cta-outline:disabled { background: #fff; border-color: #E8E6E1; }
+
+.trip-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 104px;
+  transform: translateX(-50%);
+  background: #1A1816;
+  color: #fff;
+  font-size: 13px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  z-index: 20;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .trip-duration { font-size: 13px; }
+  .trip-option { padding: 14px; }
+}

@@ -1,0 +1,187 @@
+/* ── 전역 ── */
+.sdp-bg {
+  display: flex;
+  min-height: 100vh;
+  background: #F5F3EE;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.sdp-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sdp-wrap {
+  max-width: 862px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 32px 32px 48px;
+}
+
+/* ── 헤더 행 ── */
+.sdp-header-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sdp-back-arrow {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  font-size: 22px;
+  line-height: 1;
+  color: #101828;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+.sdp-back-arrow:hover { color: #FF6B35; }
+.sdp-title { font-size: 24px; font-weight: 800; color: #101828; margin: 0; letter-spacing: -0.3px; }
+.sdp-spacer { flex: 1 0 0; min-width: 12px; height: 1px; }
+.sdp-badge {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #FF6B35;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ── 평점 행 ── */
+.sdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.sdp-star { color: #FF6B35; }
+.sdp-rating-value { font-weight: 700; color: #101828; }
+.sdp-dot { color: #99A1AF; }
+.sdp-address { color: #6A7282; }
+
+/* ── 대표 이미지 ── */
+.sdp-hero {
+  position: relative;
+  height: 380px;
+  border-radius: 16px;
+  background-color: #E8E6E1;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.sdp-hero-placeholder { font-size: 14px; color: #99A1AF; }
+
+/* ── 예약 카드 ── */
+.sdp-booking-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.sdp-booking-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sdp-booking-date { font-size: 15px; font-weight: 500; color: #1E2939; white-space: nowrap; }
+.sdp-price-col { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.sdp-price { font-size: 20px; font-weight: 800; color: #101828; white-space: nowrap; }
+.sdp-price-na { font-size: 16px; font-weight: 600; color: #AAA; }
+
+.sdp-book-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff;
+  background: #FF6B35;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.sdp-book-btn:hover { background: #e85d29; }
+.sdp-book-btn:disabled {
+  background: #EDE9E4;
+  color: #AAA;
+  cursor: not-allowed;
+}
+.sdp-book-btn:disabled:hover { background: #EDE9E4; }
+
+/* ── 호스트 카드 ── */
+.sdp-host-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.sdp-host-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.sdp-host-text { display: flex; flex-direction: column; gap: 2px; }
+.sdp-host-name { font-size: 14px; font-weight: 600; color: #1E2939; }
+.sdp-host-response { font-size: 12px; color: #99A1AF; }
+
+/* ── 정책 리스트 ── */
+.sdp-policy-list {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+}
+.sdp-policy-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #1E2939;
+}
+.sdp-policy-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #FF6B35;
+  flex-shrink: 0;
+}
+
+/* ── 로딩/에러 상태 ── */
+.sdp-status { font-size: 14px; color: #796b5d; padding: 12px 0; }
+.sdp-status-error { color: #C0392B; }
+
+/* ════════════════════════════
+   모바일 (768px 이하)
+════════════════════════════ */
+@media (max-width: 768px) {
+  .sdp-wrap { padding: 20px 16px 60px; gap: 16px; }
+  .sdp-header-row { flex-wrap: wrap; }
+  .sdp-title { font-size: 20px; }
+  .sdp-hero { height: 240px; }
+  .sdp-booking-card, .sdp-host-card, .sdp-policy-list { padding: 16px; }
+}

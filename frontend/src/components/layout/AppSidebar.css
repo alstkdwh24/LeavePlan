@@ -1,0 +1,165 @@
+.app-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  background: #fff;
+  border-right: 0.8px solid #EAE8E3;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.app-sidebar-heading {
+  padding: 20px 20px 16px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #101828;
+  cursor: pointer;
+}
+
+.app-sidebar-section {
+  padding: 0 16px 8px;
+}
+
+.app-sidebar-new-btn {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 12px;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.app-sidebar-new-btn:hover { background: #F0602C; }
+
+.app-sidebar-label {
+  font-size: 12px;
+  color: #99A1AF;
+  padding: 8px 0;
+}
+
+.app-sidebar-section-menu {
+  padding-top: 16px;
+}
+
+.app-sidebar-divider {
+  height: 1px;
+  background: #EAE8E3;
+  margin: 0 16px;
+}
+
+.app-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.app-sidebar-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #6A7282;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-sidebar-item.active {
+  background: #FFF0EB;
+  color: #FF6B35;
+  font-weight: 500;
+}
+
+.app-sidebar-item:not(.active):hover {
+  background: #F5F3EE;
+}
+
+/* 최근 대화가 많아도 메뉴·프로필을 밀어내지 않게 목록만 스크롤 */
+.app-sidebar-chat-list {
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.app-sidebar-empty {
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #99A1AF;
+}
+
+.app-sidebar-spacer {
+  flex: 1;
+}
+
+.app-sidebar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  border-top: 0.8px solid #EAE8E3;
+}
+
+.app-sidebar-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFDACB;
+  color: #FF6B35;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.app-sidebar-profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.app-sidebar-profile-name { font-size: 14px; font-weight: 500; color: #101828; }
+.app-sidebar-profile-email {
+  font-size: 11px;
+  color: #99A1AF;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-sidebar-logout-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 8px;
+  background: #fff;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: #6A7282;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.app-sidebar-logout-btn:hover {
+  background: #F5F3EE;
+  color: #101828;
+}
+
+@media (max-width: 860px) {
+  .app-sidebar { display: none; }
+}

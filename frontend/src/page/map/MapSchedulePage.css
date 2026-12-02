@@ -1,0 +1,321 @@
+/* ── 전역 ── */
+.msp-bg {
+  min-height: 100vh;
+  background: #FAF8F5;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+/* ── 헤더 (데스크탑) ── */
+.msp-header {
+  text-align: center;
+  padding: 52px 24px 28px;
+}
+.msp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFF0EB;
+  color: #FF6B35;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+}
+.msp-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #FF6B35;
+  display: inline-block;
+}
+.msp-title {
+  font-size: 42px;
+  font-weight: 700;
+  color: #1A1816;
+  letter-spacing: -0.5px;
+  margin-bottom: 12px;
+}
+.msp-sub {
+  font-size: 14px;
+  color: #AAA;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+.msp-tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.msp-tag {
+  padding: 7px 18px;
+  font-size: 13px;
+  color: #666;
+  background: #fff;
+  border: 1px solid #E8E4DF;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.msp-tag:hover { border-color: #FF6B35; color: #FF6B35; }
+
+/* ── 데스크탑 콘텐츠 ── */
+.msp-content {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 24px 60px;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* ── 지도 ── */
+.msp-map-wrap {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #EDE9E4;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  overflow: hidden;
+}
+.msp-map {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background: #F5EFE6;
+  overflow: hidden;
+}
+.msp-block {
+  position: absolute;
+  background: #E8DCCF;
+  border-radius: 6px;
+}
+.msp-road {
+  position: absolute;
+  background: #EDE3D6;
+  border-radius: 3px;
+}
+.msp-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.msp-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  border: 2.5px solid #fff;
+  box-shadow: 0 2px 8px rgba(255,107,53,0.4);
+  cursor: pointer;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+.msp-pin:hover, .msp-pin.active {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+.msp-loc-btn {
+  position: absolute;
+  top: 16px; right: 16px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FF6B35;
+  background: #fff;
+  border: 1.5px solid #FF6B35;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+.msp-route-card {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #EDE9E4;
+  padding: 10px 14px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  z-index: 10;
+}
+.msp-route-title { font-size: 13px; font-weight: 700; color: #1A1816; margin-bottom: 2px; }
+.msp-route-sub   { font-size: 11px; color: #AAA; }
+
+/* ── 일정 (데스크탑) ── */
+.msp-schedule {
+  background: #fff;
+  border-radius: 20px;
+  border: 1px solid #EDE9E4;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  padding: 20px;
+}
+.msp-sch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+.msp-day-title { font-size: 18px; font-weight: 700; color: #1A1816; margin-bottom: 3px; }
+.msp-day-sub   { font-size: 12px; color: #AAA; }
+.msp-edit-btn {
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #FF6B35;
+  background: #FFF0EB;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+.msp-edit-btn:hover { background: #FF6B35; color: #fff; }
+
+.msp-summary {
+  background: #F7F5F2;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.msp-sum-title { font-size: 15px; font-weight: 700; color: #1A1816; margin-bottom: 3px; }
+.msp-sum-sub   { font-size: 12px; color: #AAA; }
+
+.msp-timeline { display: flex; flex-direction: column; margin-bottom: 16px; }
+.msp-tl-item  { display: flex; gap: 12px; align-items: flex-start; }
+.msp-tl-left  {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+  flex-shrink: 0;
+  padding-top: 12px;
+}
+.msp-tl-time { font-size: 11px; color: #AAA; font-weight: 600; margin-bottom: 5px; white-space: nowrap; }
+.msp-tl-dot  { width: 10px; height: 10px; border-radius: 50%; background: #FF6B35; flex-shrink: 0; }
+.msp-tl-line { width: 1px; flex: 1; min-height: 28px; background: #EDE9E4; margin-top: 4px; }
+.msp-tl-card {
+  flex: 1;
+  background: #F7F5F2;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+}
+.msp-tl-card-clickable { cursor: pointer; transition: background 0.15s; }
+.msp-tl-card-clickable:hover { background: #FFF0EB; }
+.msp-tl-title { font-size: 14px; font-weight: 700; color: #1A1816; margin-bottom: 6px; }
+.msp-tl-row   { display: flex; align-items: center; gap: 8px; }
+.msp-tl-tag   { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; flex-shrink: 0; }
+.msp-tl-desc  { font-size: 11px; color: #AAA; }
+
+.msp-back-btn {
+  width: 100%;
+  padding: 10px;
+  font-size: 13px;
+  color: #AAA;
+  background: transparent;
+  border: 1px solid #EDE9E4;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.msp-back-btn:hover { border-color: #FF6B35; color: #FF6B35; }
+
+/* ════════════════════════════
+   모바일 전용 레이아웃
+   (768px 이하)
+════════════════════════════ */
+@media (max-width: 768px) {
+
+  /* 헤더 */
+  .msp-header {
+    padding: 20px 16px 16px;
+    text-align: left;
+  }
+  .msp-title { font-size: 26px; margin-bottom: 8px; }
+  .msp-sub   { font-size: 13px; margin-bottom: 14px; }
+  .msp-tags  { justify-content: flex-start; gap: 6px; }
+  .msp-tag   { padding: 5px 12px; font-size: 12px; }
+
+  /* 콘텐츠 → 1열 세로 */
+  .msp-content {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 0 80px;
+  }
+
+  /* 지도 상단 */
+  .msp-map-wrap {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+  }
+  .msp-map { height: 260px; }
+  .msp-loc-btn { top: 10px; right: 10px; font-size: 11px; padding: 5px 10px; }
+  .msp-route-card { bottom: 10px; left: 10px; padding: 8px 12px; }
+  .msp-route-title { font-size: 12px; }
+  .msp-route-sub   { font-size: 10px; }
+  .msp-pin { width: 24px; height: 24px; font-size: 11px; }
+
+  /* 일정 하단 */
+  .msp-schedule {
+    border-radius: 20px 20px 0 0;
+    border: none;
+    border-top: 1px solid #EDE9E4;
+    box-shadow: 0 -2px 16px rgba(0,0,0,0.06);
+    padding: 16px 16px 0;
+  }
+  .msp-day-title { font-size: 16px; }
+  .msp-sum-title { font-size: 14px; }
+  .msp-tl-card { padding: 10px 12px; }
+  .msp-tl-title { font-size: 13px; }
+  .msp-back-btn { display: none; }
+
+  /* 하단 탭바 */
+  .msp-tabbar {
+    display: flex !important;
+  }
+}
+
+/* ── 하단 탭바 (모바일 전용) ── */
+.msp-tabbar {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  border-top: 1px solid #EDE9E4;
+  height: 60px;
+  z-index: 100;
+}
+.msp-tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+}
+.msp-tab-icon { font-size: 20px; }
+.msp-tab-label { font-size: 10px; color: #BBB; font-weight: 500; }
+.msp-tab-item.active .msp-tab-label { color: #FF6B35; font-weight: 700; }
+.msp-tab-item.active .msp-tab-icon  { filter: none; }
+.msp-tab-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #FF6B35;
+  margin-top: 1px;
+}

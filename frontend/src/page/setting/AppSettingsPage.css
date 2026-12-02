@@ -1,0 +1,129 @@
+.as-page {
+  display: flex;
+  min-height: 100vh;
+  background: #FBFAF7;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.as-main {
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  padding-bottom: 48px;
+  box-sizing: border-box;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.as-main > h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #101828;
+  margin: 0 0 32px;
+}
+
+.as-section { margin-bottom: 32px; }
+
+.as-section h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #101828;
+  margin: 0 0 6px;
+}
+
+.as-section > p {
+  font-size: 13px;
+  color: #99A1AF;
+  margin: 0 0 16px;
+}
+
+.as-card {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.as-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border-bottom: 0.8px solid #EAE8E3;
+}
+
+.as-row:last-child { border-bottom: none; }
+
+.as-row-text { min-width: 0; }
+.as-row-label { font-size: 15px; font-weight: 600; color: #101828; }
+.as-row-desc { font-size: 13px; color: #99A1AF; margin-top: 4px; }
+
+.as-toggle {
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: #E5E1D8;
+  padding: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  transition: background 0.15s;
+}
+
+.as-toggle.on { background: #FF6B35; }
+
+.as-toggle-knob {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.15);
+  transition: transform 0.15s;
+}
+
+.as-toggle.on .as-toggle-knob { transform: translateX(18px); }
+
+.as-link-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  border: none;
+  border-bottom: 0.8px solid #EAE8E3;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  color: #101828;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+}
+
+.as-link-row:last-child { border-bottom: none; }
+.as-link-row:hover { background: #FAF9F5; }
+/* 눌러도 동작이 없는 표시용 줄: 클릭할 수 있는 것처럼 보이지 않게 커서·hover를 끈다 */
+.as-link-row.as-static { cursor: default; }
+.as-link-row.as-static:hover { background: #fff; }
+
+.as-link-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #99A1AF;
+  font-size: 14px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.as-chevron { color: #99A1AF; font-size: 16px; }
+
+@media (max-width: 860px) {
+  .as-main { padding: 20px 20px 88px; }
+  .as-main > h1 { font-size: 20px; margin-bottom: 24px; }
+}

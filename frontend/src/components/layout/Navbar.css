@@ -1,0 +1,153 @@
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #EDE9E4;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.nav-logo {
+  font-size: 16px;
+  font-weight: 800;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.logo-leave { color: #1A1816; }
+.logo-plan  { color: #FF6B35; }
+
+.nav-links { display: flex; gap: 2px; flex: 1; }
+.nav-link-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.nav-link {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.nav-link:hover  { background: #FFF0EB; color: #FF6B35; }
+.nav-link.active { color: #FF6B35; font-weight: 700; }
+.nav-center-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #FF6B35;
+}
+.nav-right { display: flex; gap: 8px; margin-left: auto; align-items: center; }
+.btn-login {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  border: 1px solid #DDD;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.btn-login:hover { border-color: #FF6B35; color: #FF6B35; }
+.btn-signup {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+  background: #FF6B35;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.nav-profile-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #DDD;
+  background: #FFF8F5;
+  color: #FF6B35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.nav-profile-btn:hover {
+  border-color: #FF6B35;
+  background: #FFF0EB;
+}
+.nav-profile-wrap { position: relative; }
+.nav-profile-dropdown {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 188px;
+  background: #fff;
+  border: 1px solid #EDE9E4;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  padding: 6px;
+  z-index: 200;
+}
+.nav-profile-item {
+  padding: 10px 12px;
+  font-size: 13.5px;
+  color: #666;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.nav-profile-item:hover { background: #FAF8F5; }
+.nav-profile-item.active { color: #1A1816; font-weight: 600; background: #FFF0EB; }
+.nav-profile-item.active:hover { background: #FFF0EB; }
+.nav-profile-logout { color: #999; border-top: 1px solid #F0EDE8; margin-top: 4px; border-radius: 0 0 8px 8px; }
+.btn-signup:hover { background: #E55A25; }
+
+/* 모바일 전용 아이콘 버튼 */
+.nav-icon-btn {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+  color: #555;
+}
+
+/* ════════════════════════════
+   모바일 반응형 (768px 이하)
+════════════════════════════ */
+@media (max-width: 768px) {
+  .nav-inner {
+    padding: 0 16px;
+    height: 48px;
+    gap: 0;
+    justify-content: space-between;
+  }
+
+  /* 로고만 표시 */
+  .nav-logo { font-size: 15px; }
+
+  /* 메뉴 숨김 */
+  .nav-links { display: none; }
+
+  /* 로그인/가입 숨기고 아이콘만 */
+  .btn-login  { display: none; }
+  .btn-signup { display: none; }
+
+  /* 모바일 아이콘 버튼 표시 */
+  .nav-icon-btn { display: flex; align-items: center; }
+  .nav-right { gap: 4px; }
+}

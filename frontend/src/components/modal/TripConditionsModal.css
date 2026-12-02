@@ -1,0 +1,139 @@
+.trip-cond-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 24, 22, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+}
+
+.trip-cond-panel {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 28px 0;
+  box-sizing: border-box;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+}
+
+.trip-cond-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.trip-cond-count { font-size: 13px; font-weight: 700; color: #F0602C; }
+
+.trip-cond-close {
+  border: none;
+  background: transparent;
+  color: #6A7282;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.trip-cond-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.trip-cond-progress-bar {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #EAE8E3;
+}
+
+.trip-cond-progress-bar.active { background: #FF6B35; }
+
+.trip-cond-title {
+  margin: 28px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A1816;
+}
+
+.trip-cond-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #6A7282;
+}
+
+.trip-cond-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-bottom: 24px;
+}
+
+.trip-cond-chip {
+  border: 0.8px solid #D1D5DC;
+  background: #fff;
+  color: #364153;
+  font-size: 14px;
+  font-family: inherit;
+  padding: 12px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.trip-cond-chip:hover { border-color: #FF6B35; }
+
+.trip-cond-chip.selected {
+  background: #FF6B35;
+  border-color: #FF6B35;
+  color: #fff;
+  font-weight: 700;
+}
+
+.trip-cond-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.8px solid #EAE8E3;
+  margin: 0 -28px;
+  padding: 16px 28px 20px;
+}
+
+.trip-cond-prev,
+.trip-cond-next {
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 14px 28px;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap; /* '이전'이 두 줄로 꺾이지 않게 */
+}
+
+.trip-cond-prev {
+  background: #fff;
+  border: 0.8px solid #D1D5DC;
+  color: #364153;
+}
+
+.trip-cond-next {
+  background: #FF6B35;
+  border: none;
+  color: #fff;
+}
+
+.trip-cond-next:disabled {
+  background: #E8E6E1;
+  color: #99A1AF;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .trip-cond-panel { padding: 22px 20px 0; }
+  .trip-cond-footer { margin: 0 -20px; padding: 14px 20px 18px; }
+  .trip-cond-title { font-size: 19px; }
+}

@@ -1,0 +1,420 @@
+.ai-chat-page {
+  display: flex;
+  height: 100vh;
+  background: #F5F3EE;
+  font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  overflow: hidden;
+}
+
+.ai-chat-main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ai-chat-header {
+  background: #fff;
+  border-bottom: 0.8px solid #EAE8E3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  flex-shrink: 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-chat-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ai-chat-tab {
+  border: 0.8px solid #E5E7EB;
+  background: #fff;
+  color: #6A7282;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ai-chat-tab.active {
+  background: #FF6B35;
+  border-color: #FF6B35;
+  color: #fff;
+}
+
+.ai-chat-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-chat-conversation-title {
+  font-size: 14px;
+  color: #99A1AF;
+  white-space: nowrap;
+}
+
+.ai-chat-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-chat-btn {
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.ai-chat-btn-outline {
+  background: #fff;
+  border: 0.8px solid #D1D5DC;
+  color: #6A7282;
+}
+
+.ai-chat-btn-solid {
+  background: #FF6B35;
+  border: none;
+  color: #fff;
+}
+
+.ai-chat-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ai-chat-bubble {
+  font-size: 14px;
+  line-height: 22.75px;
+  padding: 12px 16px;
+  max-width: 512px;
+  box-sizing: border-box;
+}
+
+.ai-chat-bubble-ai {
+  background: #ECEAE5;
+  color: #4A5565;
+  border-radius: 4px 16px 16px 16px;
+  align-self: flex-start;
+  white-space: pre-wrap; /* Gemini 답변의 줄바꿈(\n)을 그대로 표시 */
+}
+
+/* 말풍선 안 버튼 - '여행 조건 선택하기' / '조건 수정하기' */
+.ai-chat-bubble-action {
+  display: block;
+  margin-top: 12px;
+  background: #FF6B35;
+  border: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+  padding: 8px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-chat-bubble-action:hover { background: #F0602C; }
+
+.ai-chat-row { display: flex; width: 100%; }
+.ai-chat-row-user { justify-content: flex-end; }
+
+.ai-chat-bubble-user {
+  background: #FF6B35;
+  color: #fff;
+  border-radius: 16px 4px 16px 16px;
+  max-width: 384px;
+}
+
+.ai-chat-response-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 512px;
+}
+
+.ai-chat-stay-cards {
+  display: flex;
+  gap: 12px;
+}
+
+.ai-chat-stay-card {
+  flex: 1;
+  min-width: 0;
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.ai-chat-stay-photo {
+  height: 96px;
+  background: #E8E6E1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #99A1AF;
+  font-size: 12px;
+}
+
+.ai-chat-stay-info { padding: 12px; }
+.ai-chat-stay-name { font-size: 14px; font-weight: 600; color: #1E2939; }
+.ai-chat-stay-tag { font-size: 12px; color: #FF6B35; margin-top: 4px; }
+.ai-chat-stay-price { font-size: 14px; font-weight: 700; color: #101828; margin-top: 8px; }
+
+.ai-chat-itinerary-card {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.ai-chat-itinerary-label { font-size: 12px; color: #99A1AF; }
+
+.ai-chat-itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ai-chat-itinerary-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ai-chat-itinerary-time { font-size: 14px; font-weight: 600; color: #FF6B35; width: 48px; flex-shrink: 0; }
+.ai-chat-itinerary-activity { font-size: 14px; color: #4A5565; }
+
+.ai-chat-input-bar {
+  background: #F5F3EE;
+  padding: 16px 32px;
+  flex-shrink: 0;
+}
+
+.ai-chat-origin {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  min-width: 0;
+}
+
+.ai-chat-origin-label {
+  flex-shrink: 0;
+  background: #FFF0EB;
+  color: #FF6B35;
+  font-weight: 700;
+  font-size: 12px;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.ai-chat-origin-address {
+  flex: 1;
+  min-width: 0;
+  color: #1E3A8A;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-origin-muted { color: #99A1AF; }
+
+.ai-chat-origin-retry {
+  border: none;
+  background: transparent;
+  color: #FF6B35;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+
+.ai-chat-input-box {
+  background: #fff;
+  border: 0.8px solid #EAE8E3;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  box-sizing: border-box;
+}
+
+.ai-chat-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1A1816;
+  font-family: inherit;
+  background: transparent;
+}
+
+.ai-chat-input::placeholder { color: #D1D5DC; }
+
+.ai-chat-send-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FF6B35;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-chat-send-btn:hover { background: #F0602C; }
+
+@media (max-width: 860px) {
+  .ai-chat-sidebar { display: none; }
+}
+
+@media (max-width: 600px) {
+  .ai-chat-stay-cards { flex-direction: column; }
+  .ai-chat-body { padding: 20px 16px; }
+  .ai-chat-input-bar { padding: 12px 16px; }
+  .ai-chat-header { padding: 12px 16px; }
+}
+
+/* AI 추천 완료 요약 카드 (다크) */
+.ai-plan-card {
+  background: #1A1816;
+  color: #fff;
+  border-radius: 16px;
+  padding: 16px 18px 18px;
+}
+
+.ai-plan-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF6B35;
+}
+
+.ai-plan-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #FF6B35;
+}
+
+.ai-plan-title { margin-top: 10px; font-size: 17px; font-weight: 700; }
+.ai-plan-meta { margin-top: 4px; font-size: 13px; color: #99A1AF; }
+
+.ai-plan-stays {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ai-plan-stay {
+  flex: 1;
+  min-width: 0;
+  background: #2A2724;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ai-plan-stay-name {
+  font-size: 13px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-plan-stay-price { margin-top: 4px; font-size: 12px; color: #FF6B35; }
+
+/* DAY 일정 전환 탭 */
+.ai-chat-day-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 14px;
+  padding-bottom: 2px;
+}
+
+.ai-chat-day-tab {
+  flex-shrink: 0;
+  border: 0.8px solid #E5E7EB;
+  background: #fff;
+  color: #6A7282;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ai-chat-day-tab.active {
+  background: #FF6B35;
+  border-color: #FF6B35;
+  color: #fff;
+}
+
+.ai-chat-day-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 0.8px solid #EAE8E3;
+}
+
+.ai-chat-day-nav-btn {
+  border: none;
+  background: transparent;
+  color: #FF6B35;
+  font-size: 13px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.ai-chat-day-nav-btn:disabled { color: #D1D5DC; cursor: default; }
+.ai-chat-day-nav-count { font-size: 12px; color: #99A1AF; }
+
+/* 답변을 누르면 'AI 추천 결과' 페이지로 이동 */
+.ai-chat-response-group.clickable { cursor: pointer; }
+.ai-chat-response-group.clickable:hover .ai-plan-card { box-shadow: 0 0 0 2px #FF6B35; }
+
+.ai-plan-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ai-plan-open { font-size: 12px; color: #D1D5DC; white-space: nowrap; }
