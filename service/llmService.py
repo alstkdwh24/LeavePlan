@@ -14,6 +14,7 @@ from models.room_type import RoomType
 from models.stay_listing import StayListing
 from schemas.MessageRequest import TripConditions
 from schemas.travelPlan import TravelPlan, ScheduleRequest, ScheduleResult
+from service.conversationService import to_chat_message
 
 _MODEL ="gemini-3.5-flash-lite"
 _SYSTEM_PROMPT = "너는 국내 여행 일정을 짜주는 플래너야. 숙소, 일정, 교통을 친절하고 간결하게 한국어로 안내해줘."
@@ -24,6 +25,10 @@ _MAX_OUTPUT_TOKENS = 8192
 # 추론(thinking)을 쓰지 않는다 - Gemini 3.5부터 thinking_budget=0은 오류라서 가장 낮은 단계(MINIMAL)로 둔다
 _THINKING = types.ThinkingConfig(thinking_level=types.ThinkingLevel.MINIMAL)
 _TITLE_MAX = 50  # Conversation.title 은 String(100)
+# "둘째 날만 바꿔줘"처럼 앞 대화를 가리키는 질문에 답할 수 있게 최근 메시지를 함께 보낸다. 입력 비용이 늘지 않게 개수와 길이를 제한한다
+_HISTORY_LIMIT = 10
+_HISTORY_TEXT_MAX = 2000
+_FAIL_ANSWER = "지금은 답변이 불가능해요. 잠시후 다시 시도해 주세요."
 
 def _get_client() -> genai.Client:
     #요청마다 새로 만들지 않고 한 번만 만 들어서 재사용
@@ -38,6 +43,16 @@ def _conversation_title(text: str) -> str:
     # 프론트가 붙이는 "[여행 조건]" 부분은 빼고 첫 줄만 제목으로 쓴다
     first_line = text.split("\n\n[여행 조건]")[0].strip().split("\n")[0]
     return first_line[:_TITLE_MAX] or "새 대화"
+
+
+def _history_text(msg: Message) -> str:
+    # 일정 카드는 JSON 원문으로 저장돼 있어 길다 → 이어서 고칠 때 필요한 소개 문장과 날짜별 일정만 남긴다
+    chat = to_chat_message(msg)
+    if not chat["plan"]:
+        return chat["text"][:_HISTORY_TEXT_MAX]
+    days = [f"{d['day']}일차({d['theme']}): " + ", ".join(f"{i['time']} {i['activity']}" for i in d["items"])
+            for d in chat["plan"]["days"]]
+    return "\n".join([chat["text"], *days])[:_HISTORY_TEXT_MAX]
 
 
 # 조건이 있을 때 Gemini에게 주는 추가 지시 - 카드로 그릴 JSON(TravelPlan) 형식에 맞춰 채우게 한다
@@ -103,6 +118,21 @@ class LLMService:
         self.db.add(conv)  # Message.conversation relationship 덕분에 Message보다 먼저 INSERT 된다
         return conv
 
+    def _history(self, conversation_id: str) -> list[types.Content]:
+        rows = (self.db.query(Message)
+                .filter(Message.conversation_id == conversation_id)
+                .order_by(Message.created_at.desc())
+                .limit(_HISTORY_LIMIT)
+                .all())
+        # createdAt은 MySQL에서 초 단위라 질문과 답이 같은 시각일 수 있다 → 그때는 질문을 앞에 둔다
+        rows.sort(key=lambda m: (m.created_at, m.type != MessageType.USER))
+        messages = [m for m in rows if m.content and m.content != _FAIL_ANSWER]
+        # 개수로 자르면 AI 답변부터 시작할 수 있는데, Gemini 대화는 사용자 말로 시작해야 한다
+        while messages and messages[0].type != MessageType.USER:
+            messages.pop(0)
+        return [types.Content(role="user" if m.type == MessageType.USER else "model",
+                              parts=[types.Part.from_text(text=_history_text(m))]) for m in messages]
+
     def _stay_candidates(self, destination: str | None) -> list[dict]:
         # 지역 컬럼은 '제주'·'해운대구'처럼 제각각이라 주소에 여행지 이름이 들어간 숙소도 함께 찾는다
         keyword = (destination or "").strip()
@@ -124,6 +154,8 @@ class LLMService:
         conv = self._resolve_conversation(memberId, conversationId, text)
         conv.updated_at = datetime.utcnow()  # 최근 대화 목록 정렬 기준
 
+        history = self._history(conv.id)  # 이번 질문이 섞이지 않게 저장하기 전에 읽는다
+
         # 1. 사용자 메시지 저장
         user_msg = Message(id=str(uuid.uuid4()), member_id=memberId, conversation_id=conv.id, content=text,
                            type=MessageType.USER, created_at=datetime.now())
@@ -140,13 +172,15 @@ class LLMService:
         plan: dict | None = None
         # DB 조회 오류는 아래 Gemini 실패 처리에 섞이지 않게 try 밖에서 한다
         candidates = self._stay_candidates(destination) if conditions else []
+        prompt = text
+        if conditions:
+            prompt += f"\n\n{_PLAN_INSTRUCTION}" + (_stay_candidates_prompt(candidates) if candidates else "")
+        contents = [*history, types.Content(role="user", parts=[types.Part.from_text(text=prompt)])]
         try:
             if conditions:
                 # 여행 조건이 있으면 숙소 카드 / DAY 일정 카드로 그릴 수 있게 JSON(TravelPlan)으로 받는다
                 # (text에는 프론트가 모달에서 고른 조건을 이미 붙여서 보낸다)
-                stay_rule = _stay_candidates_prompt(candidates) if candidates else ""
-                response = _get_client().models.generate_content(model=_MODEL,
-                    contents=f"{text}\n\n{_PLAN_INSTRUCTION}{stay_rule}",
+                response = _get_client().models.generate_content(model=_MODEL, contents=contents,
                     config=types.GenerateContentConfig(system_instruction=system_prompt,
                                                        response_mime_type="application/json",
                                                        response_schema=TravelPlan,
@@ -156,14 +190,14 @@ class LLMService:
                 _ground_stays(plan, candidates)
                 answer = response.text  # DB에는 JSON 원문 그대로 저장
             else:
-                response = _get_client().models.generate_content(model=_MODEL, contents=text,
+                response = _get_client().models.generate_content(model=_MODEL, contents=contents,
                     config=types.GenerateContentConfig(system_instruction=system_prompt,
                                                        max_output_tokens=_MAX_OUTPUT_TOKENS,
                                                        thinking_config=_THINKING),)
                 answer = response.text
         except Exception as e:
             print("제미나이 호출 실패:", e)
-            answer = "지금은 답변이 불가능해요. 잠시후 다시 시도해 주세요."
+            answer = _FAIL_ANSWER
             plan = None
 
         # 3. LLM 답변 저장

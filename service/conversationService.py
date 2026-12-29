@@ -15,7 +15,7 @@ _LIST_LIMIT = 50
 _MESSAGE_LIMIT = 200
 
 
-def _to_chat_message(msg: Message) -> dict:
+def to_chat_message(msg: Message) -> dict:
     # LLM 답변 중 일정 카드는 TravelPlan JSON 원문으로 저장돼 있다 → 다시 plan으로 바꿔 카드로 그릴 수 있게 준다
     plan = None
     text = msg.content or ""
@@ -59,4 +59,4 @@ class ConversationService:
                     .order_by(Message.created_at.asc())
                     .limit(_MESSAGE_LIMIT)
                     .all())
-        return [_to_chat_message(m) for m in messages]
+        return [to_chat_message(m) for m in messages]
