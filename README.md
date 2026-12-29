@@ -1,7 +1,7 @@
 # LeavePlanner — AI 여행 플래너 (백엔드)
 
 > 여행 조건에 맞는 일정을 Gemini가 JSON으로 짜고, 공공데이터로 숙소·음식점·카페를 채우는 AI 여행 플래너
-> **Python · FastAPI · SQLAlchemy · Redis** | 개인 프로젝트 · 2026.06 ~ 2026.10
+> **Python · FastAPI · SQLAlchemy · Redis** | 개인 프로젝트 · 2026.06 ~ 2026.12 (11월부터 수정·보완)
 
 ```mermaid
 flowchart LR
